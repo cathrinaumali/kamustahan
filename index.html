@@ -6,622 +6,46 @@
   <title>Kamustahan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --accent: #5c574f;
-      --ink: #1c1b19;
-      --muted: #6e6a64;
-      --line: rgba(28, 27, 25, 0.08);
-      --surface: #ffffff;
-      --surface-2: #f3f1ee;
-      --shadow: 0 1px 2px rgba(28, 27, 25, 0.04);
-      --radius: 16px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      min-height: 100%;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 18px;
-      color: var(--ink);
-      background: #f3f1ee;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .app {
-      position: relative;
-      z-index: 1;
-      width: min(880px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0 calc(32px + var(--safe-bottom));
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-      animation: fadeIn 0.28s ease;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    h1, h2 {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.08;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 3.6rem);
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.12rem;
-      line-height: 1.5;
-      max-width: 38ch;
-      margin-bottom: 20px;
-      font-weight: 400;
-    }
-
-    .home-header {
-      text-align: left;
-      margin-bottom: 4px;
-      display: grid;
-      gap: 18px;
-      align-items: end;
-    }
-
-    .home-copy {
-      min-width: 0;
-    }
-
-    .hero-art {
-      width: min(100%, 280px);
-      justify-self: start;
-      margin-bottom: 4px;
-    }
-
-    .hero-art svg,
-    .side-art svg,
-    .must-art svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .art-float {
-      animation: floatY 4.2s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .art-blink {
-      animation: blinkLid 5.5s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .art-heart {
-      animation: heartPulse 2.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .side-art {
-      width: 88px;
-      flex-shrink: 0;
-      opacity: 0.95;
-    }
-
-    .must-art {
-      width: min(100%, 220px);
-      margin: 0 0 16px;
-    }
-
-    .question-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .turn-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-    }
-
-    .turn-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .turn-label span {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .turn-toggle {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: 999px;
-      padding: 8px 12px;
-      min-height: 40px;
-      cursor: pointer;
-    }
-
-    .pace-hint {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .must-card {
-      width: 100%;
-      min-height: 0;
-      margin-bottom: 10px;
-      background: var(--ink);
-      color: #f6f4f0;
-      border-color: transparent;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .must-card:hover,
-    .must-card:focus-visible {
-      background: #2a2826;
-      border-color: transparent;
-    }
-
-    .must-card .category-count {
-      background: rgba(255, 255, 255, 0.1);
-      color: #d8d4ce;
-    }
-
-    .must-card .category-name {
-      font-size: 1.28rem;
-      display: block;
-    }
-
-    .must-note {
-      display: block;
-      color: #bdb8b0;
-      font-size: 0.98rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      margin-top: 4px;
-    }
-
-    .must-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .must-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px 18px;
-    }
-
-    .must-num {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .must-en {
-      font-size: clamp(1.4rem, 5.4vw, 1.85rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.28;
-      margin-bottom: 8px;
-    }
-
-    .must-tl {
-      color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.45;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .category-card {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      min-height: 124px;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
-      font: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
-    }
-
-    .category-card:hover,
-    .category-card:focus-visible {
-      transform: translateY(-1px);
-      border-color: rgba(28, 27, 25, 0.16);
-      outline: none;
-    }
-
-    .category-card:active {
-      transform: translateY(0) scale(0.985);
-    }
-
-    .category-card.is-done {
-      opacity: 0.72;
-      background: #eceae6;
-    }
-
-    .category-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .category-emoji {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    .category-name {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.28;
-    }
-
-    .category-count {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      background: var(--surface-2);
-      border-radius: 999px;
-      padding: 4px 8px;
-      white-space: nowrap;
-    }
-
-    .category-count.is-done {
-      background: #1c1b19;
-      color: #f6f4f0;
-    }
-
-    .home-actions {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 16px;
-    }
-
-    .home-actions a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 1.02rem;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      letter-spacing: -0.02em;
-    }
-
-    .btn {
-      appearance: none;
-      border: 0;
-      font: inherit;
-      cursor: pointer;
-      border-radius: 14px;
-      padding: 14px 18px;
-      min-height: 52px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.4;
-      transform: none;
-    }
-
-    .btn-gold {
-      width: 100%;
-      background: var(--ink);
-      color: #f6f4f0;
-      font-size: 1.12rem;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      min-height: 44px;
-      padding: 10px 4px;
-      font-weight: 500;
-    }
-
-    .btn-soft {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-
-    .question-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .question-category {
-      font-size: 1.7rem;
-    }
-
-    .question-counter {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .question-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      min-height: 260px;
-      padding: 28px 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      text-align: left;
-      gap: 12px;
-    }
-
-    .question-card.is-done {
-      background: #f7f5f2;
-    }
-
-    .question-text {
-      font-size: clamp(1.55rem, 6.4vw, 2.2rem);
-      line-height: 1.38;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      max-width: 20ch;
-    }
-
-    .question-text.placeholder {
-      color: var(--muted);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      font-size: clamp(1.2rem, 5vw, 1.5rem);
-    }
-
-    .question-text.pop {
-      animation: popIn 0.3s ease;
-    }
-
-    .done-title {
-      font-size: clamp(1.4rem, 5.5vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.25;
-    }
-
-    .done-copy {
-      color: var(--muted);
-      font-size: 1.02rem;
-      line-height: 1.45;
-      max-width: 28ch;
-    }
-
-    .question-actions {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .secondary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .secondary-row .btn {
-      flex: 1;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes blinkLid {
-      0%, 92%, 100% { transform: scaleY(1); }
-      94%, 96% { transform: scaleY(0.12); }
-    }
-
-    @keyframes heartPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .art-float,
-      .art-blink,
-      .art-heart,
-      .screen.active,
-      .question-text.pop {
-        animation: none;
-      }
-    }
-
-    @media (min-width: 640px) {
-      .app {
-        padding-top: 48px;
-      }
-
-      .home-header {
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-      }
-
-      .hero-art {
-        justify-self: end;
-        width: min(100%, 320px);
-        margin-bottom: 0;
-      }
-
-      .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .category-card {
-        min-height: 136px;
-        padding: 18px;
-      }
-
-      .question-card {
-        min-height: 300px;
-        padding: 40px;
-      }
-
-      .side-art {
-        width: 110px;
-      }
-
-      .must-art {
-        width: min(100%, 260px);
-      }
-    }
-
-    @media (min-width: 860px) {
-      .category-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .question-wrap {
-        width: min(580px, 100%);
-        margin: 0 auto;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
     <section id="home-screen" class="screen active">
       <header class="home-header">
         <div class="home-copy">
-          <p class="eyebrow">for the two of you</p>
+          <p class="label">for the two of you</p>
           <h1>Kamustahan</h1>
-          <p class="subtitle">Pick a category, then talk. Progress is saved until you restart.</p>
+          <p class="subtitle">Pick a box, then talk. Progress is saved until you restart.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <svg class="art-float" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="180" cy="210" rx="120" ry="14" fill="#ddd8d0" opacity="0.7"/>
-            <path d="M90 188c10-42 28-62 58-66 18-2 34 8 42 24" stroke="#2f2d2b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M230 188c-10-42-28-62-58-66-18-2-34 8-42 24" stroke="#2f2d2b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M118 168c18 18 48 22 78 4" stroke="#2f2d2b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <path d="M112 150c22 24 58 28 90 8 4 10 2 24-8 34-28 12-58 8-82-8-8-10-8-22 0-34z" fill="#d8d0c6" stroke="#2f2d2b" stroke-width="2.5"/>
-            <circle cx="128" cy="92" r="28" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="3"/>
-            <path d="M104 88c4-28 24-42 48-36 8 18 4 34-4 42-14 2-28 4-44-6z" fill="#4a4742" stroke="#2f2d2b" stroke-width="3"/>
-            <path d="M118 78c8-2 16 0 22 6" stroke="#cfc7bb" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <ellipse cx="180" cy="210" rx="120" ry="14" fill="#e4d5c8" opacity="0.7"/>
+            <path d="M90 188c10-42 28-62 58-66 18-2 34 8 42 24" stroke="#3a2c26" stroke-width="3" stroke-linecap="round"/>
+            <path d="M230 188c-10-42-28-62-58-66-18-2-34 8-42 24" stroke="#3a2c26" stroke-width="3" stroke-linecap="round"/>
+            <path d="M118 168c18 18 48 22 78 4" stroke="#3a2c26" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M112 150c22 24 58 28 90 8 4 10 2 24-8 34-28 12-58 8-82-8-8-10-8-22 0-34z" fill="#d9cbbd" stroke="#3a2c26" stroke-width="2.5"/>
+            <circle cx="128" cy="92" r="28" fill="#f7f1e8" stroke="#3a2c26" stroke-width="3"/>
+            <path d="M104 88c4-28 24-42 48-36 8 18 4 34-4 42-14 2-28 4-44-6z" fill="#5c4036" stroke="#3a2c26" stroke-width="3"/>
+            <path d="M118 78c8-2 16 0 22 6" stroke="#d4c4b4" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
             <g class="art-blink">
-              <path d="M118 96c2 3 5 4 8 3M136 95c2 3 5 4 8 3" stroke="#2f2d2b" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M118 96c2 3 5 4 8 3M136 95c2 3 5 4 8 3" stroke="#3a2c26" stroke-width="2.5" stroke-linecap="round"/>
             </g>
-            <path d="M128 104c3 2 7 2 10 0" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M128 104c3 2 7 2 10 0" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
             <circle cx="146" cy="98" r="5" fill="#e4d5cb"/>
-            <circle cx="232" cy="90" r="28" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="3"/>
-            <path d="M210 78c10-26 36-34 56-18 2 16-4 30-14 36-16 4-30 4-42-18z" fill="#6e6a64" stroke="#2f2d2b" stroke-width="3"/>
-            <path d="M222 72c8-1 16 2 22 8" stroke="#cfc7bb" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="232" cy="90" r="28" fill="#f7f1e8" stroke="#3a2c26" stroke-width="3"/>
+            <path d="M210 78c10-26 36-34 56-18 2 16-4 30-14 36-16 4-30 4-42-18z" fill="#6e463c" stroke="#3a2c26" stroke-width="3"/>
+            <path d="M222 72c8-1 16 2 22 8" stroke="#d4c4b4" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
             <g class="art-blink">
-              <path d="M216 86c2 3 5 4 8 3M234 85c2 3 5 4 8 3" stroke="#2f2d2b" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M216 86c2 3 5 4 8 3M234 85c2 3 5 4 8 3" stroke="#3a2c26" stroke-width="2.5" stroke-linecap="round"/>
             </g>
-            <path d="M224 102c4 3 10 3 14 0" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M224 102c4 3 10 3 14 0" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
             <circle cx="214" cy="96" r="5" fill="#e4d5cb"/>
-            <path d="M168 148c8 10 16 10 24 0" stroke="#2f2d2b" stroke-width="3" stroke-linecap="round"/>
-            <path class="art-heart" d="M176 128c0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 12-20 22-20 22s-20-10-20-22z" fill="#c9c2b8" stroke="#2f2d2b" stroke-width="2.5"/>
-            <circle cx="188" cy="54" r="3" fill="#a8a196"/>
-            <circle cx="206" cy="42" r="2" fill="#c9c2b8"/>
-            <circle cx="156" cy="46" r="2.5" fill="#c9c2b8"/>
+            <path d="M168 148c8 10 16 10 24 0" stroke="#3a2c26" stroke-width="3" stroke-linecap="round"/>
+            <path class="art-heart" d="M176 128c0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 12-20 22-20 22s-20-10-20-22z" fill="#c6a15a" stroke="#3a2c26" stroke-width="2.5"/>
+            <circle cx="188" cy="54" r="3" fill="#c6a15a"/>
+            <circle cx="206" cy="42" r="2" fill="#c4a484"/>
+            <circle cx="156" cy="46" r="2.5" fill="#c4a484"/>
           </svg>
         </div>
       </header>
@@ -631,13 +55,20 @@
         <button type="button" class="turn-toggle" id="home-turn-toggle">Switch turn</button>
       </div>
 
-      <button type="button" class="category-card must-card" id="must-answer-btn">
+      <button type="button" class="box feature-card must-card" id="must-answer-btn">
         <span>
-          <span class="category-name">Answer all three</span>
+          <span class="box-title">answer all three</span>
           <span class="must-note">Not random. Talk through each question.</span>
         </span>
-        <span class="category-count">3 questions</span>
+        <span class="box-label">3 questions</span>
       </button>
+      <a class="box feature-card year-card" href="year-end.html">
+        <span>
+          <span class="box-title">year-end cards</span>
+          <span class="must-note">Isang gabi para balikan ang 2026 at pag-usapan ang 2027.</span>
+        </span>
+        <span class="box-label">year-end + leveling up</span>
+      </a>
       <div id="category-grid" class="category-grid"></div>
       <div class="home-actions">
         <button type="button" class="btn btn-ghost" id="home-restart">Restart game</button>
@@ -647,33 +78,36 @@
 
     <section id="question-screen" class="screen">
       <div class="question-wrap">
+        <div class="topbar">
+          <button type="button" class="back" id="back-btn">Mga kahon</button>
+          <span class="label" id="question-counter"></span>
+        </div>
         <div class="question-top">
           <div class="question-meta">
-            <p class="eyebrow" id="question-emoji"></p>
+            <p class="label" id="question-kicker">kahon</p>
             <h2 class="question-category" id="question-category"></h2>
-            <p class="question-counter" id="question-counter"></p>
           </div>
           <div class="side-art" aria-hidden="true">
             <svg class="art-float" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="56" fill="#efebe6"/>
-              <circle cx="44" cy="52" r="18" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.5"/>
-              <path d="M30 50c4-16 16-24 30-18 2 10-2 20-8 24-10 2-18 2-22-6z" fill="#4a4742" stroke="#2f2d2b" stroke-width="2.5"/>
-              <path d="M38 46c6-1 11 1 15 5" stroke="#cfc7bb" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="60" cy="60" r="56" fill="#f3eee6"/>
+              <circle cx="44" cy="52" r="18" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.5"/>
+              <path d="M30 50c4-16 16-24 30-18 2 10-2 20-8 24-10 2-18 2-22-6z" fill="#5c4036" stroke="#3a2c26" stroke-width="2.5"/>
+              <path d="M38 46c6-1 11 1 15 5" stroke="#d4c4b4" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
               <g class="art-blink">
-                <path d="M38 54c1.5 2 3.5 2.5 5.5 2M48 53c1.5 2 3.5 2.5 5.5 2" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M38 54c1.5 2 3.5 2.5 5.5 2M48 53c1.5 2 3.5 2.5 5.5 2" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
               </g>
-              <path d="M42 60c2 1.5 5 1.5 7 0" stroke="#2f2d2b" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M42 60c2 1.5 5 1.5 7 0" stroke="#3a2c26" stroke-width="1.8" stroke-linecap="round"/>
               <circle cx="54" cy="56" r="3.5" fill="#e4d5cb"/>
-              <circle cx="78" cy="50" r="18" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.5"/>
-              <path d="M66 44c6-16 22-20 34-10 1 10-3 18-10 22-10 2-18 0-24-12z" fill="#6e6a64" stroke="#2f2d2b" stroke-width="2.5"/>
-              <path d="M74 42c6 0 11 2 15 6" stroke="#cfc7bb" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="78" cy="50" r="18" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.5"/>
+              <path d="M66 44c6-16 22-20 34-10 1 10-3 18-10 22-10 2-18 0-24-12z" fill="#6e463c" stroke="#3a2c26" stroke-width="2.5"/>
+              <path d="M74 42c6 0 11 2 15 6" stroke="#d4c4b4" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
               <g class="art-blink">
-                <path d="M70 52c1.5 2 3.5 2.5 5.5 2M80 51c1.5 2 3.5 2.5 5.5 2" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M70 52c1.5 2 3.5 2.5 5.5 2M80 51c1.5 2 3.5 2.5 5.5 2" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
               </g>
-              <path d="M74 58c2.5 2 7 2 9.5 0" stroke="#2f2d2b" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M74 58c2.5 2 7 2 9.5 0" stroke="#3a2c26" stroke-width="1.8" stroke-linecap="round"/>
               <circle cx="68" cy="54" r="3.5" fill="#e4d5cb"/>
-              <path d="M52 78c4 14 12 20 24 18 4-10 0-20-6-24-8-1-14 0-18 6z" fill="#ddd8d0" stroke="#2f2d2b" stroke-width="2.5"/>
-              <path d="M58 70c4 6 10 6 16 0" stroke="#2f2d2b" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M52 78c4 14 12 20 24 18 4-10 0-20-6-24-8-1-14 0-18 6z" fill="#e4d5c8" stroke="#3a2c26" stroke-width="2.5"/>
+              <path d="M58 70c4 6 10 6 16 0" stroke="#3a2c26" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
@@ -684,14 +118,15 @@
         </div>
 
         <article class="question-card" id="question-card">
+          <span class="sparkle" aria-hidden="true">✦</span>
           <p class="question-text placeholder" id="question-text">Loading a question…</p>
           <p class="pace-hint" id="pace-hint">Take your time.</p>
         </article>
         <div class="question-actions">
-          <button type="button" class="btn btn-gold" id="another-btn">Another question</button>
+          <button type="button" class="btn btn-clay" id="another-btn">Another question</button>
           <div class="secondary-row">
-            <button type="button" class="btn btn-soft" id="back-btn">Back to categories</button>
-            <button type="button" class="btn btn-soft" id="question-restart">Restart</button>
+            <button type="button" class="btn btn-line" id="question-home">Back to boxes</button>
+            <button type="button" class="btn btn-line" id="question-restart">Restart</button>
           </div>
         </div>
       </div>
@@ -699,42 +134,41 @@
 
     <section id="must-screen" class="screen">
       <div class="question-wrap">
-        <div class="question-top">
-          <div class="question-meta">
-            <p class="eyebrow">Answer all three</p>
-            <h2 class="question-category">These are not random</h2>
-            <p class="question-counter">Talk through each question together.</p>
-          </div>
+        <div class="topbar">
+          <button type="button" class="back" id="must-back-btn">Mga kahon</button>
         </div>
+        <p class="label">answer all three</p>
+        <h2 class="question-category">these are not random</h2>
+        <p class="intro">Talk through each question together.</p>
         <div class="must-art" aria-hidden="true">
           <svg class="art-float" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="304" height="164" rx="24" fill="#efebe6"/>
-            <ellipse cx="160" cy="158" rx="90" ry="10" fill="#ddd8d0" opacity="0.8"/>
-            <path d="M110 150c-14-6-22-22-18-40 3-16 16-26 30-24 10 1 19 7 24 16" stroke="#2f2d2b" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="118" cy="78" r="22" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.8"/>
-            <path d="M100 74c3-22 18-32 36-27 6 14 3 26-3 32-11 2-22 3-33-5z" fill="#4a4742" stroke="#2f2d2b" stroke-width="2.8"/>
-            <path d="M110 68c7-1 13 1 18 5" stroke="#cfc7bb" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+            <rect x="8" y="8" width="304" height="164" rx="8" fill="#f3eee6"/>
+            <ellipse cx="160" cy="158" rx="90" ry="10" fill="#e4d5c8" opacity="0.8"/>
+            <path d="M110 150c-14-6-22-22-18-40 3-16 16-26 30-24 10 1 19 7 24 16" stroke="#3a2c26" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="118" cy="78" r="22" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.8"/>
+            <path d="M100 74c3-22 18-32 36-27 6 14 3 26-3 32-11 2-22 3-33-5z" fill="#5c4036" stroke="#3a2c26" stroke-width="2.8"/>
+            <path d="M110 68c7-1 13 1 18 5" stroke="#d4c4b4" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
             <g class="art-blink">
-              <path d="M110 81c1.5 2.2 4 3 6.5 2.2M124 80c1.5 2.2 4 3 6.5 2.2" stroke="#2f2d2b" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M110 81c1.5 2.2 4 3 6.5 2.2M124 80c1.5 2.2 4 3 6.5 2.2" stroke="#3a2c26" stroke-width="2.2" stroke-linecap="round"/>
             </g>
-            <path d="M116 88c2.5 1.6 7 1.6 9.5 0" stroke="#2f2d2b" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M116 88c2.5 1.6 7 1.6 9.5 0" stroke="#3a2c26" stroke-width="1.8" stroke-linecap="round"/>
             <circle cx="132" cy="84" r="4" fill="#e4d5cb"/>
-            <path d="M210 150c14-6 22-22 18-40-3-16-16-26-30-24-10 1-19 7-24 16" stroke="#2f2d2b" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="202" cy="76" r="22" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.8"/>
-            <path d="M184 68c8-20 28-26 44-14 2 12-3 23-11 28-12 3-23 3-33-14z" fill="#6e6a64" stroke="#2f2d2b" stroke-width="2.8"/>
-            <path d="M196 64c7 0 13 2 18 6" stroke="#cfc7bb" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+            <path d="M210 150c14-6 22-22 18-40-3-16-16-26-30-24-10 1-19 7-24 16" stroke="#3a2c26" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="202" cy="76" r="22" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.8"/>
+            <path d="M184 68c8-20 28-26 44-14 2 12-3 23-11 28-12 3-23 3-33-14z" fill="#6e463c" stroke="#3a2c26" stroke-width="2.8"/>
+            <path d="M196 64c7 0 13 2 18 6" stroke="#d4c4b4" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
             <g class="art-blink">
-              <path d="M190 78c1.5 2.2 4 3 6.5 2.2M204 77c1.5 2.2 4 3 6.5 2.2" stroke="#2f2d2b" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M190 78c1.5 2.2 4 3 6.5 2.2M204 77c1.5 2.2 4 3 6.5 2.2" stroke="#3a2c26" stroke-width="2.2" stroke-linecap="round"/>
             </g>
-            <path d="M196 86c3 2 8 2 11 0" stroke="#2f2d2b" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M196 86c3 2 8 2 11 0" stroke="#3a2c26" stroke-width="1.8" stroke-linecap="round"/>
             <circle cx="188" cy="82" r="4" fill="#e4d5cb"/>
-            <path d="M148 118c6 8 12 8 18 0" stroke="#2f2d2b" stroke-width="2.6" stroke-linecap="round"/>
-            <path class="art-heart" d="M154 104c0-5 4-8 8-8 3 0 5.5 1.5 8 5 2.5-3.5 5-5 8-5 4 0 8 3 8 8 0 10-16 18-16 18s-16-8-16-18z" fill="#c9c2b8" stroke="#2f2d2b" stroke-width="2.2"/>
+            <path d="M148 118c6 8 12 8 18 0" stroke="#3a2c26" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="art-heart" d="M154 104c0-5 4-8 8-8 3 0 5.5 1.5 8 5 2.5-3.5 5-5 8-5 4 0 8 3 8 8 0 10-16 18-16 18s-16-8-16-18z" fill="#c6a15a" stroke="#3a2c26" stroke-width="2.2"/>
           </svg>
         </div>
         <div class="must-list" id="must-list"></div>
         <div class="question-actions">
-          <button type="button" class="btn btn-soft" id="must-back-btn">Back to categories</button>
+          <button type="button" class="btn btn-line" id="must-home-btn">Back to boxes</button>
         </div>
       </div>
     </section>
@@ -754,7 +188,6 @@
     const mustScreen = document.getElementById("must-screen");
     const categoryGrid = document.getElementById("category-grid");
     const mustList = document.getElementById("must-list");
-    const questionEmoji = document.getElementById("question-emoji");
     const questionCategory = document.getElementById("question-category");
     const questionCounter = document.getElementById("question-counter");
     const questionText = document.getElementById("question-text");
@@ -822,18 +255,21 @@
       saveProgress();
     }
 
+    function showScreen(screen) {
+      homeScreen.classList.toggle("active", screen === homeScreen);
+      questionScreen.classList.toggle("active", screen === questionScreen);
+      mustScreen.classList.toggle("active", screen === mustScreen);
+      window.scrollTo(0, 0);
+    }
+
     function showHome() {
-      homeScreen.classList.add("active");
-      questionScreen.classList.remove("active");
-      mustScreen.classList.remove("active");
+      showScreen(homeScreen);
       updateTurnUi();
       renderCategories();
     }
 
     function showMustAnswer() {
-      homeScreen.classList.remove("active");
-      questionScreen.classList.remove("active");
-      mustScreen.classList.add("active");
+      showScreen(mustScreen);
       mustList.innerHTML = "";
       MUST_ANSWER.questions.forEach(function (item, index) {
         const card = document.createElement("article");
@@ -851,9 +287,9 @@
     function showFinishedState(category) {
       questionCard.classList.add("is-done");
       questionText.className = "done-title";
-      questionText.textContent = "That’s all for this category";
+      questionText.textContent = "That’s all for this box";
       paceHint.className = "done-copy";
-      paceHint.textContent = "Nice work. Go back and pick another category, or restart to play these again.";
+      paceHint.textContent = "Nice work. Go back and pick another box, or restart to play these again.";
       questionCounter.textContent = "Done · " + category.questions.length + " of " + category.questions.length;
       anotherBtn.disabled = true;
       anotherBtn.textContent = "No questions left";
@@ -862,11 +298,9 @@
     function showQuestionScreen(categoryId) {
       currentCategoryId = categoryId;
       const category = getCategory(categoryId);
-      homeScreen.classList.remove("active");
-      mustScreen.classList.remove("active");
-      questionScreen.classList.add("active");
-      questionEmoji.textContent = category.emoji;
-      questionCategory.textContent = category.name;
+      showScreen(questionScreen);
+      questionCategory.textContent = category.name.toLowerCase();
+      questionCard.style.setProperty("--tone", category.tone);
       questionCard.classList.remove("is-done");
       updateTurnUi();
 
@@ -896,13 +330,13 @@
         const done = left === 0;
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "category-card" + (done ? " is-done" : "");
+        button.className = "box";
+        button.style.setProperty("--tone", category.tone);
         button.innerHTML =
-          '<span class="category-top"><span class="category-emoji">' + category.emoji + "</span>" +
-          '<span class="category-count' + (done ? " is-done" : "") + '">' +
-          (done ? "Done" : left + " left") +
-          "</span></span>" +
-          '<span class="category-name">' + category.name + "</span>";
+          (done ? '<span class="spark" aria-hidden="true">✦</span>' : "") +
+          '<span class="box-title"></span><span class="swatch"></span><span class="box-label"></span>';
+        button.querySelector(".box-title").textContent = category.name;
+        button.querySelector(".box-label").textContent = done ? "tapos na" : left + " left";
         button.addEventListener("click", function () {
           showQuestionScreen(category.id);
         });
@@ -926,9 +360,6 @@
       questionCard.classList.remove("is-done");
       questionText.className = "question-text";
       questionText.textContent = category.questions[pick];
-      questionText.classList.remove("pop");
-      void questionText.offsetWidth;
-      questionText.classList.add("pop");
 
       paceHint.className = "pace-hint";
       paceHint.textContent = isAuto
@@ -957,7 +388,9 @@
     });
     document.getElementById("must-answer-btn").addEventListener("click", showMustAnswer);
     document.getElementById("must-back-btn").addEventListener("click", showHome);
+    document.getElementById("must-home-btn").addEventListener("click", showHome);
     document.getElementById("back-btn").addEventListener("click", showHome);
+    document.getElementById("question-home").addEventListener("click", showHome);
     document.getElementById("home-restart").addEventListener("click", restartGame);
     document.getElementById("question-restart").addEventListener("click", restartGame);
     document.getElementById("home-turn-toggle").addEventListener("click", switchTurn);

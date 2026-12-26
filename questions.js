@@ -2,6 +2,7 @@ const MUST_ANSWER = {
   id: "must-answer",
   emoji: "🤍",
   name: "Answer all three",
+  tone: "#f7f1e8",
   note: "These are not random. Answer each one.",
   questions: [
     {
@@ -24,6 +25,7 @@ const CATEGORIES = [
     id: "random-light",
     emoji: "🌸",
     name: "Random & Light",
+    tone: "#5a362c",
     questions: [
       "Ano yung pinaka-nagpasaya sa’yo this week?",
       "Ano yung pinaka-nakakapagod?",
@@ -46,6 +48,7 @@ const CATEGORIES = [
     id: "about-us",
     emoji: "💕",
     name: "About Us",
+    tone: "#5a3538",
     questions: [
       "Ano yung favorite memory mo sa atin?",
       "Ano yung unang bagay na na-appreciate mo sa akin?",
@@ -68,6 +71,7 @@ const CATEGORIES = [
     id: "how-we-are",
     emoji: "💫",
     name: "Know Each Other",
+    tone: "#5c2e2c",
     questions: [
       "Kumusta tayo as a couple so far?",
       "Ano yung proud ka sa atin so far?",
@@ -96,6 +100,7 @@ const CATEGORIES = [
     id: "emotional",
     emoji: "🫶",
     name: "Emotional Check-in",
+    tone: "#454c34",
     questions: [
       "Kumusta naman talaga yung heart mo lately?",
       "May pinagdadaanan ka ba na hindi mo masyadong napag-uusapan?",
@@ -118,6 +123,7 @@ const CATEGORIES = [
     id: "reconnection",
     emoji: "❤️",
     name: "Reconnection Questions",
+    tone: "#3d4c58",
     questions: [
       "Feeling mo ba close pa rin tayo tulad dati?",
       "Ano yung tingin mong dahilan kapag nagiging distant tayo?",
@@ -140,6 +146,7 @@ const CATEGORIES = [
     id: "vulnerable",
     emoji: "🥹",
     name: "Vulnerable Questions",
+    tone: "#5a4520",
     questions: [
       "Ano yung biggest fear mo sa relationship?",
       "Ano yung bagay na pinaka-ayaw mong mawala sa atin?",
@@ -162,6 +169,7 @@ const CATEGORIES = [
     id: "future",
     emoji: "💍",
     name: "Future",
+    tone: "#4a4036",
     questions: [
       "Ano yung gusto mong ma-achieve natin together this year?",
       "Anong klaseng couple gusto mong maging tayo?",
@@ -184,6 +192,7 @@ const CATEGORIES = [
     id: "faith",
     emoji: "🙏",
     name: "Faith / Devotion",
+    tone: "#3f4a42",
     questions: [
       "Ano yung pinagpe-pray mo ngayon?",
       "Paano kita pwede ipag-pray?",
@@ -206,6 +215,7 @@ const CATEGORIES = [
     id: "cute",
     emoji: "🥰",
     name: "Cute questions",
+    tone: "#4d3d34",
     questions: [
       "Ano yung pinaka-cute na bagay na ginagawa ko?",
       "Anong habit ko yung secretly natutuwa ka?",

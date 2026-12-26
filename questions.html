@@ -6,218 +6,32 @@
   <title>All questions · Kamustahan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ink: #1c1b19;
-      --muted: #6e6a64;
-      --line: rgba(28, 27, 25, 0.08);
-      --surface: #ffffff;
-      --surface-2: #f3f1ee;
-      --radius: 16px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 18px;
-      color: var(--ink);
-      background: #f3f1ee;
-      min-height: 100dvh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .app {
-      width: min(720px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0 calc(40px + var(--safe-bottom));
-    }
-
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 3.6rem);
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.08;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.12rem;
-      line-height: 1.5;
-      max-width: 42ch;
-      margin-bottom: 20px;
-    }
-
-    .list-art {
-      width: min(100%, 240px);
-      margin: 0 0 20px;
-    }
-
-    .list-art svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-
-    .jump-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-
-    .jump-row a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      min-height: 40px;
-    }
-
-    .category-block {
-      margin-bottom: 28px;
-    }
-
-    .category-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .category-emoji {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-    }
-
-    .category-head h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    .category-head span {
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    ol {
-      list-style: none;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    li {
-      padding: 16px 18px;
-      font-size: 1.08rem;
-      line-height: 1.5;
-      letter-spacing: -0.015em;
-      border-top: 1px solid var(--line);
-    }
-
-    li:first-child {
-      border-top: 0;
-    }
-
-    li::before {
-      content: attr(data-num);
-      display: inline-block;
-      width: 1.6em;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    @media (min-width: 640px) {
-      .app {
-        padding-top: 48px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
-    <p class="eyebrow">Kamustahan</p>
-    <h1>All questions</h1>
-    <p class="subtitle">Every question in the game, grouped by category.</p>
+    <div class="topbar">
+      <a class="back" href="index.html">Kamustahan</a>
+    </div>
+    <p class="label">lahat ng tanong</p>
+    <h1>all questions</h1>
+    <p class="subtitle">Every question in the game, grouped by box.</p>
     <div class="list-art" aria-hidden="true">
       <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="140" cy="108" rx="80" ry="8" fill="#ddd8d0" opacity="0.7"/>
-        <circle cx="108" cy="52" r="20" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.5"/>
-        <path d="M92 48c3-18 16-26 32-22 5 12 2 22-3 27-10 1-18 2-29-5z" fill="#4a4742" stroke="#2f2d2b" stroke-width="2.5"/>
-        <path d="M100 54c1.4 2 3.5 2.6 5.8 2M112 53c1.4 2 3.5 2.6 5.8 2" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
-        <path d="M105 61c2 1.4 6 1.4 8 0" stroke="#2f2d2b" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="172" cy="50" r="20" fill="#f0ebe4" stroke="#2f2d2b" stroke-width="2.5"/>
-        <path d="M156 42c7-18 26-24 40-12 1 11-3 21-10 25-11 3-21 2-30-13z" fill="#6e6a64" stroke="#2f2d2b" stroke-width="2.5"/>
-        <path d="M162 52c1.4 2 3.5 2.6 5.8 2M174 51c1.4 2 3.5 2.6 5.8 2" stroke="#2f2d2b" stroke-width="2" stroke-linecap="round"/>
-        <path d="M168 59c2.5 1.8 7 1.8 9.5 0" stroke="#2f2d2b" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M120 96c-10-4-16-16-13-28 10-2 18 2 22 10" stroke="#2f2d2b" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M160 96c10-4 16-16 13-28-10-2-18 2-22 10" stroke="#2f2d2b" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M132 78c5 7 11 7 16 0" stroke="#2f2d2b" stroke-width="2.3" stroke-linecap="round"/>
+        <ellipse cx="140" cy="108" rx="80" ry="8" fill="#e4d5c8" opacity="0.7"/>
+        <circle cx="108" cy="52" r="20" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.5"/>
+        <path d="M92 48c3-18 16-26 32-22 5 12 2 22-3 27-10 1-18 2-29-5z" fill="#5c4036" stroke="#3a2c26" stroke-width="2.5"/>
+        <path d="M100 54c1.4 2 3.5 2.6 5.8 2M112 53c1.4 2 3.5 2.6 5.8 2" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
+        <path d="M105 61c2 1.4 6 1.4 8 0" stroke="#3a2c26" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="172" cy="50" r="20" fill="#f7f1e8" stroke="#3a2c26" stroke-width="2.5"/>
+        <path d="M156 42c7-18 26-24 40-12 1 11-3 21-10 25-11 3-21 2-30-13z" fill="#6e463c" stroke="#3a2c26" stroke-width="2.5"/>
+        <path d="M162 52c1.4 2 3.5 2.6 5.8 2M174 51c1.4 2 3.5 2.6 5.8 2" stroke="#3a2c26" stroke-width="2" stroke-linecap="round"/>
+        <path d="M168 59c2.5 1.8 7 1.8 9.5 0" stroke="#3a2c26" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M120 96c-10-4-16-16-13-28 10-2 18 2 22 10" stroke="#3a2c26" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M160 96c10-4 16-16 13-28-10-2-18 2-22 10" stroke="#3a2c26" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M132 78c5 7 11 7 16 0" stroke="#3a2c26" stroke-width="2.3" stroke-linecap="round"/>
       </svg>
-    </div>
-    <div class="top-nav">
-      <a class="nav-link" href="index.html">Back to the game</a>
     </div>
     <nav class="jump-row" id="jump-row"></nav>
     <div id="list"></div>
@@ -228,59 +42,63 @@
     const jumpRow = document.getElementById("jump-row");
     const list = document.getElementById("list");
 
-    const mustJump = document.createElement("a");
-    mustJump.href = "#" + MUST_ANSWER.id;
-    mustJump.textContent = MUST_ANSWER.emoji + " " + MUST_ANSWER.name;
-    jumpRow.appendChild(mustJump);
-
-    const mustBlock = document.createElement("section");
-    mustBlock.className = "category-block";
-    mustBlock.id = MUST_ANSWER.id;
-    const mustHead = document.createElement("div");
-    mustHead.className = "category-head";
-    mustHead.innerHTML =
-      '<span class="category-emoji">' + MUST_ANSWER.emoji + "</span>" +
-      "<h2>" + MUST_ANSWER.name + "</h2>" +
-      "<span>Answer all</span>";
-    const mustOl = document.createElement("ol");
-    MUST_ANSWER.questions.forEach(function (item, index) {
-      const li = document.createElement("li");
-      li.setAttribute("data-num", String(index + 1).padStart(2, "0"));
-      li.appendChild(document.createTextNode(item.en + " (" + item.tl + ")"));
-      mustOl.appendChild(li);
-    });
-    mustBlock.appendChild(mustHead);
-    mustBlock.appendChild(mustOl);
-    list.appendChild(mustBlock);
-
-    CATEGORIES.forEach(function (category) {
+    function addJump(id, name, tone) {
       const jump = document.createElement("a");
-      jump.href = "#" + category.id;
-      jump.textContent = category.emoji + " " + category.name;
+      jump.href = "#" + id;
+      jump.style.setProperty("--tone", tone);
+      jump.innerHTML = '<span class="dot" aria-hidden="true"></span><span></span>';
+      jump.querySelector("span:last-child").textContent = name;
       jumpRow.appendChild(jump);
+    }
 
+    function addBlock(id, name, tone, countLabel, items) {
       const block = document.createElement("section");
       block.className = "category-block";
-      block.id = category.id;
+      block.id = id;
 
       const head = document.createElement("div");
       head.className = "category-head";
+      head.style.setProperty("--tone", tone);
       head.innerHTML =
-        '<span class="category-emoji">' + category.emoji + "</span>" +
-        "<h2>" + category.name + "</h2>" +
-        "<span>" + category.questions.length + "</span>";
+        '<span class="dot" aria-hidden="true"></span>' +
+        "<h2></h2>" +
+        '<span class="count"></span>';
+      head.querySelector("h2").textContent = name;
+      head.querySelector(".count").textContent = countLabel;
 
       const ol = document.createElement("ol");
-      category.questions.forEach(function (question, index) {
+      items.forEach(function (text, index) {
         const li = document.createElement("li");
         li.setAttribute("data-num", String(index + 1).padStart(2, "0"));
-        li.appendChild(document.createTextNode(question));
+        li.appendChild(document.createTextNode(text));
         ol.appendChild(li);
       });
 
       block.appendChild(head);
       block.appendChild(ol);
       list.appendChild(block);
+    }
+
+    addJump(MUST_ANSWER.id, MUST_ANSWER.name, MUST_ANSWER.tone);
+    addBlock(
+      MUST_ANSWER.id,
+      MUST_ANSWER.name,
+      MUST_ANSWER.tone,
+      "Answer all",
+      MUST_ANSWER.questions.map(function (item) {
+        return item.en + " (" + item.tl + ")";
+      })
+    );
+
+    CATEGORIES.forEach(function (category) {
+      addJump(category.id, category.name, category.tone);
+      addBlock(
+        category.id,
+        category.name,
+        category.tone,
+        String(category.questions.length),
+        category.questions
+      );
     });
   </script>
 </body>

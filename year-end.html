@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>year-end cards · Kamustahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="screen active">
+      <div class="topbar">
+        <a class="back" href="index.html">Kamustahan</a>
+        <button type="button" class="text-btn" id="open-browse">Lahat ng tanong</button>
+      </div>
+      <p class="label">isang gabi, dalawang tao</p>
+      <h1>year-end cards</h1>
+      <p class="lede" id="lede"></p>
+      <div class="panel">
+        <p class="note" id="reminder"></p>
+      </div>
+      <p class="note" id="flow-note"></p>
+      <div class="row" style="margin-top: 18px;">
+        <button type="button" class="btn btn-clay" id="start-btn">Simulan ang gabi</button>
+        <button type="button" class="btn btn-line" id="resume-btn" hidden>Ituloy</button>
+      </div>
+      <p class="status" id="start-status"></p>
+    </section>
+
+    <section id="table-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="table-home">Simula</button>
+        <button type="button" class="text-btn" id="table-browse">Lahat ng tanong</button>
+      </div>
+      <p class="label">ang mesa</p>
+      <h2>pili ng kahon</h2>
+      <p class="intro" id="table-intro"></p>
+      <div class="turn">
+        <span>Unang sasagot: <strong id="table-turn"></strong></span>
+        <button type="button" class="text-btn" id="table-switch">Palitan</button>
+      </div>
+      <div class="table" id="box-grid"></div>
+      <p class="label section-gap">leveling up</p>
+      <h2>mas malalim na usapan</h2>
+      <p class="intro" id="level-note"></p>
+      <div class="table" id="level-grid" style="margin-top: 14px;"></div>
+      <div class="row" style="margin-top: 18px;">
+        <button type="button" class="btn btn-line" id="open-closing">5 huling tanong</button>
+        <button type="button" class="btn btn-line" id="open-promises">Mga pangako</button>
+        <button type="button" class="btn btn-line" id="open-standards">Standards</button>
+        <button type="button" class="btn btn-line" id="open-level-close">Leveling up</button>
+        <button type="button" class="btn btn-line" id="open-actions">Gawing actions</button>
+      </div>
+      <p class="status" id="table-status"></p>
+      <p style="margin-top: 18px;">
+        <button type="button" class="text-btn" id="reset-night">Magsimula ulit ang gabing ito</button>
+      </p>
+    </section>
+
+    <section id="play-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="play-back">Mesa</button>
+        <span class="label" id="play-count"></span>
+      </div>
+      <p class="label" id="play-kicker"></p>
+      <h2 id="play-title"></h2>
+      <p class="intro" id="play-intro"></p>
+      <div class="turn">
+        <span>Sasagot muna: <strong id="play-turn"></strong></span>
+        <button type="button" class="text-btn" id="play-switch">Palitan</button>
+      </div>
+      <div class="timer-wrap" id="timer-wrap">
+        <div class="timer-line" aria-hidden="true"><span id="timer-fill"></span></div>
+        <div class="timer-meta">
+          <span id="timer-label"></span>
+          <button type="button" class="text-btn" id="hide-timer">Itago ang oras</button>
+        </div>
+      </div>
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="play-hint"></p>
+      <div class="row">
+        <button type="button" class="btn btn-clay" id="draw-again">Bumunot ulit</button>
+        <button type="button" class="btn btn-line" id="draw-deeper">Mas malalim</button>
+        <button type="button" class="btn btn-line" id="skip-card">Laktawan</button>
+        <button type="button" class="btn btn-line" id="finish-deck">Tapos na tayo dito</button>
+      </div>
+    </section>
+
+    <section id="gate-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="gate-back">Mesa</button>
+      </div>
+      <p class="label">opsyonal</p>
+      <h2>bihira nating itanong</h2>
+      <p class="intro">Bubuksan lang ang kahong ito kung kayong dalawa ay handa. Walang pilitan.</p>
+      <div class="row" style="margin-top: 18px;">
+        <button type="button" class="btn btn-line" id="ready-a">Handa na ako</button>
+        <button type="button" class="btn btn-line" id="ready-b">Handa na ako</button>
+      </div>
+      <p class="status" id="gate-status"></p>
+    </section>
+
+    <section id="closing-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="closing-back">Mesa</button>
+        <span class="label" id="closing-count"></span>
+      </div>
+      <p class="label">bago matapos ang gabi</p>
+      <h2>limang huling tanong</h2>
+      <p class="intro">Ito ang mga tanong na magandang pag-isipan nang mabuti. Pareho ninyong sagutin.</p>
+      <div class="turn">
+        <span>Sasagot muna: <strong id="closing-turn"></strong></span>
+        <button type="button" class="text-btn" id="closing-switch">Palitan</button>
+      </div>
+      <div class="stage" id="closing-stage"></div>
+      <p class="hint">Pindutin ang card para basahin ang likod.</p>
+      <div class="row">
+        <button type="button" class="btn btn-clay" id="closing-next">Susunod na card</button>
+      </div>
+    </section>
+
+    <section id="standards-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="standards-back">Mesa</button>
+        <span class="label" id="standards-count"></span>
+      </div>
+      <p class="label">ating standards</p>
+      <h2 id="standards-title">respect</h2>
+      <p class="intro">Pag-usapan kung ano ang ibig sabihin nito sa totoong araw, hindi lang sa salita.</p>
+      <div class="turn">
+        <span>Sasagot muna: <strong id="standards-turn"></strong></span>
+        <button type="button" class="text-btn" id="standards-switch">Palitan</button>
+      </div>
+      <div class="stage" id="standards-stage"></div>
+      <p class="hint">Pindutin ang card para basahin ang likod.</p>
+      <p class="label">Ano ang napagkasunduan natin?</p>
+      <p class="note" style="margin-bottom: 10px;">Pindutin ang mga napagkasunduan ninyo. Puwedeng higit sa isa.</p>
+      <div id="standards-choices"></div>
+      <div class="row" style="margin-top: 16px;">
+        <button type="button" class="btn btn-clay" id="standards-next">Susunod na standard</button>
+      </div>
+    </section>
+
+    <section id="actions-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="actions-back">Mesa</button>
+      </div>
+      <p class="label">hindi lang sagot</p>
+      <h2>gawing actions</h2>
+      <p class="intro">Pumili ng tatlong area na pareho ninyong gustong pagbutihin. Tapos pagkasunduan ang specific na gagawin.</p>
+      <div id="action-choices" style="margin: 16px 0;"></div>
+      <div id="action-picks"></div>
+      <div id="action-examples"></div>
+      <p class="note" id="level-principle" style="margin-top: 16px;"></p>
+      <div class="row" style="margin-top: 16px;">
+        <button type="button" class="btn btn-clay" id="actions-save">Itago ang napagkasunduan</button>
+      </div>
+      <p class="status" id="actions-status"></p>
+    </section>
+
+    <section id="promise-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="promise-back">Mesa</button>
+      </div>
+      <p class="label">para sa 2027</p>
+      <h2 id="promise-title">mga pangako</h2>
+      <p class="intro" id="promise-intro"></p>
+      <div class="promise-list" id="promise-form"></div>
+      <div class="row" style="margin-top: 16px;">
+        <button type="button" class="btn btn-clay" id="promise-save">Itago muna</button>
+      </div>
+    </section>
+
+    <section id="reveal-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="reveal-back">Mesa</button>
+      </div>
+      <p class="label">sabay nating basahin</p>
+      <h2>ang mga pangako</h2>
+      <p class="intro">Pindutin ang bawat card para buksan. Basahin nang hindi nagmamadali.</p>
+      <div id="reveal-list"></div>
+      <div class="row" style="margin-top: 16px;">
+        <button type="button" class="btn btn-clay" id="to-letter">Gawing sulat</button>
+      </div>
+    </section>
+
+    <section id="keepsake-screen" class="screen">
+      <div class="topbar no-print">
+        <button type="button" class="back" id="letter-back">Mesa</button>
+      </div>
+      <p class="label">para itago</p>
+      <h2>isang sulat</h2>
+      <div class="letter" id="letter"></div>
+      <p class="note" id="goal" style="margin-top: 16px;"></p>
+      <div class="row no-print" style="margin-top: 16px;">
+        <button type="button" class="btn btn-clay" id="copy-letter">Kopyahin</button>
+        <button type="button" class="btn btn-line" id="print-letter">I-print</button>
+      </div>
+      <p class="status no-print" id="letter-status"></p>
+    </section>
+
+    <section id="browse-screen" class="screen">
+      <div class="topbar">
+        <button type="button" class="back" id="browse-back">Bumalik</button>
+      </div>
+      <p class="label">lahat ng tanong</p>
+      <h2>year-end deep talk</h2>
+      <p class="intro" style="margin-bottom: 18px;">Nakaayos ayon sa orihinal na mga bahagi. Walang nawawala.</p>
+      <div id="browse-list"></div>
+    </section>
+  </main>
+
+  <script src="year-end-data.js"></script>
+  <script src="year-end-level.js"></script>
+  <script>
+    const STORAGE_KEY = "kamustahan-yearend-v1";
+    const screens = [
+      "start-screen", "table-screen", "play-screen", "gate-screen",
+      "closing-screen", "standards-screen", "actions-screen", "promise-screen", "reveal-screen", "keepsake-screen", "browse-screen"
+    ];
+
+    const state = {
+      started: false,
+      turn: "a",
+      used: {},
+      done: {},
+      rareReady: { a: false, b: false },
+      deckId: null,
+      card: null,
+      flipped: false,
+      closingIndex: 0,
+      closingFlipped: false,
+      closingSet: "year",
+      standardIndex: 0,
+      standardFlipped: false,
+      standardPicks: [],
+      pickedAreas: [],
+      actionPicks: {},
+      writer: "a",
+      promisePicks: { a: [], b: [] },
+      timerHidden: false,
+      deckStartedAt: {},
+      browseFrom: "start-screen"
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function show(id) {
+      const already = $(id).classList.contains("active");
+      screens.forEach(function (screen) {
+        $(screen).classList.toggle("active", screen === id);
+      });
+      if (!already) window.scrollTo(0, 0);
+    }
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) {}
+    }
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") Object.assign(state, parsed);
+      } catch (error) {}
+    }
+
+    function nameOf(who) {
+      return who === "a" ? "Person A" : "Person B";
+    }
+
+    function personal() {
+      return YEAR_END.personalChoice;
+    }
+
+    function blankPromisePicks() {
+      return YEAR_END.promises.map(function () { return ""; });
+    }
+
+    function blankStandardPicks() {
+      return YEAR_END.standards.map(function () { return []; });
+    }
+
+    function allowedPromise(index, value) {
+      return value === personal() || (YEAR_END.promiseChoices[index] || []).indexOf(value) !== -1;
+    }
+
+    function normalizePicks() {
+      if (!state.promisePicks || !Array.isArray(state.promisePicks.a) || !Array.isArray(state.promisePicks.b)) {
+        state.promisePicks = { a: blankPromisePicks(), b: blankPromisePicks() };
+      }
+      ["a", "b"].forEach(function (who) {
+        state.promisePicks[who] = YEAR_END.promises.map(function (_, index) {
+          const value = state.promisePicks[who][index] || "";
+          return allowedPromise(index, value) ? value : "";
+        });
+      });
+      if (!Array.isArray(state.standardPicks) || state.standardPicks.length !== YEAR_END.standards.length) {
+        state.standardPicks = blankStandardPicks();
+      }
+      state.standardPicks = YEAR_END.standards.map(function (item, index) {
+        const picked = Array.isArray(state.standardPicks[index]) ? state.standardPicks[index] : [];
+        const allowed = (item.choices || []).concat([personal()]);
+        return picked.filter(function (value) { return allowed.indexOf(value) !== -1; });
+      });
+      if (!state.actionPicks || typeof state.actionPicks !== "object") state.actionPicks = {};
+      Object.keys(state.actionPicks).forEach(function (area) {
+        const allowed = (YEAR_END.actionChoices[area] || []).concat([personal()]);
+        const picked = Array.isArray(state.actionPicks[area]) ? state.actionPicks[area] : [];
+        state.actionPicks[area] = picked.filter(function (value) { return allowed.indexOf(value) !== -1; });
+      });
+    }
+
+    function pickButton(text, on, onClick) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pick" + (on ? " is-on" : "");
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.textContent = text;
+      button.addEventListener("click", onClick);
+      return button;
+    }
+
+    function flipInPlace(button, flipped, hintId, flippedHint, openHint) {
+      button.classList.toggle("is-flipped", flipped);
+      button.setAttribute("aria-pressed", flipped ? "true" : "false");
+      button.setAttribute("aria-label", flipped ? "Kind line. Press to see the question again." : "Question. Press to flip the card.");
+      if (hintId) $(hintId).textContent = flipped ? flippedHint : openHint;
+    }
+
+    function other(who) { return who === "a" ? "b" : "a"; }
+
+    function deckById(id) {
+      if (id === YEAR_END.rare.id) return YEAR_END.rare;
+      return YEAR_END.decks.concat(YEAR_END.levelDecks).find(function (deck) { return deck.id === id; });
+    }
+
+    function allCards(deck) {
+      return deck.cards.map(function (card, index) {
+        return { key: deck.id + ":r:" + index, q: card.q, kind: card.kind, deep: false };
+      }).concat(deck.deeper.map(function (card, index) {
+        return { key: deck.id + ":d:" + index, q: card.q, kind: card.kind, deep: true };
+      }));
+    }
+
+    function unused(deck, deep) {
+      const used = state.used[deck.id] || [];
+      return allCards(deck).filter(function (card) {
+        return card.deep === deep && used.indexOf(card.key) === -1;
+      });
+    }
+
+    function markUsed(deckId, key) {
+      const used = state.used[deckId] || [];
+      if (used.indexOf(key) === -1) used.push(key);
+      state.used[deckId] = used;
+    }
+
+    function sixDone() {
+      return YEAR_END.decks.every(function (deck) { return state.done[deck.id]; });
+    }
+
+    function renderStart() {
+      $("lede").textContent = YEAR_END.lede;
+      $("reminder").textContent = YEAR_END.reminder;
+      $("flow-note").textContent = YEAR_END.flowNote;
+      $("resume-btn").hidden = !state.started;
+      show("start-screen");
+    }
+
+    function renderTable() {
+      $("table-turn").textContent = nameOf(state.turn);
+      $("table-intro").textContent = sixDone()
+        ? "Tapos na ang anim na kahon. Puwede na ang limang huling tanong, o bumalik sa kahit anong kahon."
+        : "Buksan ang isang kahon. Hindi kailangang ubusin ang lahat ng card.";
+      function fillGrid(grid, decks) {
+        grid.innerHTML = "";
+        decks.forEach(function (deck) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "box";
+          button.style.setProperty("--tone", deck.tone);
+          const locked = deck.id === YEAR_END.rare.id && !(state.rareReady.a && state.rareReady.b);
+          button.innerHTML =
+            (state.done[deck.id] ? '<span class="spark" aria-hidden="true">✦</span>' : "") +
+            '<span class="box-title"></span><span class="swatch"></span><span class="box-label"></span>';
+          button.querySelector(".box-title").textContent = deck.title;
+          button.querySelector(".box-label").textContent = locked ? "kailangan kayong dalawa" : deck.label;
+          button.addEventListener("click", function () {
+            if (locked) {
+              show("gate-screen");
+              renderGate();
+              return;
+            }
+            openDeck(deck.id);
+          });
+          grid.appendChild(button);
+        });
+      }
+
+      fillGrid($("box-grid"), YEAR_END.decks.concat([YEAR_END.rare]));
+      $("level-note").textContent = YEAR_END.levelNote;
+      fillGrid($("level-grid"), YEAR_END.levelDecks);
+      $("open-closing").disabled = !sixDone();
+      $("table-status").textContent = sixDone() ? "" : "Ang limang huling tanong ay bubukas kapag natapos ninyo ang anim na kahon.";
+      show("table-screen");
+    }
+
+    function renderGate() {
+      $("ready-a").textContent = nameOf("a") + ": Handa na ako";
+      $("ready-b").textContent = nameOf("b") + ": Handa na ako";
+      $("ready-a").disabled = state.rareReady.a;
+      $("ready-b").disabled = state.rareReady.b;
+      $("gate-status").textContent = state.rareReady.a && state.rareReady.b
+        ? "Bukas na."
+        : "Hintayin ang isa't isa.";
+    }
+
+    function cardButton(card, flipped, cream) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "talk" + (flipped ? " is-flipped" : "") + (cream ? " cream" : "");
+      button.setAttribute("aria-pressed", flipped ? "true" : "false");
+      button.setAttribute("aria-label", flipped ? "Kind line. Press to see the question again." : "Question. Press to flip the card.");
+      button.innerHTML =
+        '<span class="talk-inner">' +
+          '<span class="face front"><span class="sparkle" aria-hidden="true">✦</span><span class="card-copy"></span></span>' +
+          '<span class="face face-back"><span class="sparkle" aria-hidden="true">✦</span><span class="card-copy"></span></span>' +
+        "</span>";
+      button.querySelector(".front .card-copy").textContent = card.q;
+      button.querySelector(".face-back .card-copy").textContent = card.kind;
+      button.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        button.click();
+      });
+      return button;
+    }
+
+    function updateTimer() {
+      const deck = deckById(state.deckId);
+      const wrap = $("timer-wrap");
+      if (!deck || !deck.minutes || state.timerHidden) {
+        wrap.hidden = true;
+        return;
+      }
+      wrap.hidden = false;
+      const started = state.deckStartedAt[deck.id] || Date.now();
+      const elapsed = Date.now() - started;
+      const total = deck.minutes * 60 * 1000;
+      const ratio = Math.min(1, elapsed / total);
+      $("timer-fill").style.width = Math.round(ratio * 100) + "%";
+      $("timer-label").textContent = ratio >= 1
+        ? "Lumipas na ang suggested na oras. Walang alarm. Kayo ang bahala."
+        : "Dahan-dahang napupuno. Mga " + deck.minutes + " minuto ang suggestion.";
+    }
+
+    function renderPlay() {
+      const deck = deckById(state.deckId);
+      if (!deck) {
+        renderTable();
+        return;
+      }
+      $("play-kicker").textContent = deck.label;
+      $("play-title").textContent = deck.title;
+      $("play-intro").textContent = deck.intro;
+      $("play-turn").textContent = nameOf(state.turn);
+      const left = unused(deck, false).length + unused(deck, true).length + (state.card ? 1 : 0);
+      const total = allCards(deck).length;
+      const shown = (state.used[deck.id] || []).length + (state.card ? 1 : 0);
+      $("play-count").textContent = shown + " / " + total;
+      updateTimer();
+
+      const stage = $("stage");
+      stage.innerHTML = "";
+      if (!state.card) {
+        const pile = document.createElement("button");
+        pile.type = "button";
+        pile.className = "pile";
+        pile.style.setProperty("--tone", deck.tone);
+        pile.innerHTML = "<span>bumunot</span>";
+        pile.addEventListener("click", function () { draw(false); });
+        stage.appendChild(pile);
+        $("play-hint").textContent = left ? "Pindutin ang tambak para bumunot." : "Wala nang natitirang card sa kahong ito.";
+      } else {
+        const talk = cardButton(state.card, state.flipped, false);
+        talk.style.setProperty("--tone", deck.tone);
+        talk.addEventListener("click", function () {
+          state.flipped = !state.flipped;
+          save();
+          flipInPlace(talk, state.flipped, "play-hint", "Basahin ang likod sa taong sumagot.", "Magsalita muna. Pagkatapos, baliktarin ang card.");
+        });
+        stage.appendChild(talk);
+        $("play-hint").textContent = state.flipped
+          ? "Basahin ang likod sa taong sumagot."
+          : "Magsalita muna. Pagkatapos, baliktarin ang card.";
+      }
+
+      $("draw-again").disabled = !state.card || unused(deck, false).length === 0;
+      $("draw-deeper").disabled = unused(deck, true).length === 0;
+      $("skip-card").disabled = !state.card;
+      show("play-screen");
+    }
+
+    function openDeck(id) {
+      state.deckId = id;
+      if (!state.deckStartedAt[id]) state.deckStartedAt[id] = Date.now();
+      save();
+      renderPlay();
+    }
+
+    function draw(deep) {
+      const deck = deckById(state.deckId);
+      if (state.card) markUsed(deck.id, state.card.key);
+      const pool = unused(deck, deep);
+      if (!pool.length) {
+        state.card = null;
+        state.flipped = false;
+        save();
+        renderPlay();
+        return;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const hadCard = !!state.card;
+      state.card = pick;
+      state.flipped = false;
+      if (hadCard) state.turn = other(state.turn);
+      save();
+      renderPlay();
+    }
+
+    function skipCard() {
+      state.card = null;
+      state.flipped = false;
+      save();
+      renderPlay();
+    }
+
+    function closingCards() {
+      return state.closingSet === "level" ? YEAR_END.levelClosing : YEAR_END.closing;
+    }
+
+    function renderClosing() {
+      const cards = closingCards();
+      const card = cards[state.closingIndex];
+      $("closing-turn").textContent = nameOf(state.turn);
+      $("closing-count").textContent = (state.closingIndex + 1) + " / " + cards.length;
+      $("closing-screen").querySelector("h2").textContent = state.closingSet === "level"
+        ? "are we leveling up?"
+        : "limang huling tanong";
+      $("closing-screen").querySelector("p.label").textContent = state.closingSet === "level"
+        ? "final reflection"
+        : "bago matapos ang gabi";
+      const stage = $("closing-stage");
+      stage.innerHTML = "";
+      const talk = cardButton({ q: card.about + ". " + card.q, kind: card.kind }, state.closingFlipped, true);
+      talk.addEventListener("click", function () {
+        state.closingFlipped = !state.closingFlipped;
+        save();
+        flipInPlace(talk, state.closingFlipped, null);
+      });
+      stage.appendChild(talk);
+      $("closing-next").textContent = state.closingIndex === cards.length - 1
+        ? (state.closingSet === "level" ? "Tapos na ang reflection" : "Tapos na ang limang tanong")
+        : "Susunod na card";
+      show("closing-screen");
+    }
+
+    function renderStandards() {
+      normalizePicks();
+      const item = YEAR_END.standards[state.standardIndex];
+      const picked = state.standardPicks[state.standardIndex] || [];
+      $("standards-title").textContent = item.name.toLowerCase();
+      $("standards-count").textContent = (state.standardIndex + 1) + " / " + YEAR_END.standards.length;
+      $("standards-turn").textContent = nameOf(state.turn);
+      const stage = $("standards-stage");
+      stage.innerHTML = "";
+      const talk = cardButton({ q: item.q, kind: item.kind }, state.standardFlipped, true);
+      talk.addEventListener("click", function () {
+        state.standardFlipped = !state.standardFlipped;
+        save();
+        flipInPlace(talk, state.standardFlipped, null);
+      });
+      stage.appendChild(talk);
+      const choices = $("standards-choices");
+      choices.innerHTML = "";
+      (item.choices || []).concat([personal()]).forEach(function (choice) {
+        const on = picked.indexOf(choice) !== -1;
+        choices.appendChild(pickButton(choice, on, function () {
+          let list = (state.standardPicks[state.standardIndex] || []).slice();
+          if (list.indexOf(choice) === -1) list.push(choice);
+          else list = list.filter(function (value) { return value !== choice; });
+          state.standardPicks[state.standardIndex] = list;
+          save();
+          renderStandards();
+        }));
+      });
+      $("standards-next").textContent = state.standardIndex === YEAR_END.standards.length - 1
+        ? "Tapos na ang standards"
+        : "Susunod na standard";
+      show("standards-screen");
+    }
+
+    function renderActions() {
+      normalizePicks();
+      $("level-principle").textContent = YEAR_END.levelPrinciple;
+      const choices = $("action-choices");
+      choices.innerHTML = "";
+      YEAR_END.actionAreas.forEach(function (area) {
+        const on = state.pickedAreas.indexOf(area) !== -1;
+        choices.appendChild(pickButton(area, on, function () {
+          if (on) {
+            state.pickedAreas = state.pickedAreas.filter(function (item) { return item !== area; });
+            delete state.actionPicks[area];
+          } else if (state.pickedAreas.length >= 3) {
+            $("actions-status").textContent = "Tatlo lang ang piliin.";
+            return;
+          } else {
+            state.pickedAreas.push(area);
+            $("actions-status").textContent = "";
+          }
+          save();
+          renderActions();
+        }));
+      });
+      renderActionPicks();
+      const examples = $("action-examples");
+      examples.innerHTML = "<p class=\"deeper-label\">Halimbawa</p>";
+      YEAR_END.actionExamples.forEach(function (item) {
+        const row = document.createElement("div");
+        row.className = "example";
+        row.innerHTML = "<strong></strong><span></span>";
+        row.querySelector("strong").textContent = "Instead of: " + item.instead;
+        row.querySelector("span").textContent = "Agree on: " + item.doing;
+        examples.appendChild(row);
+      });
+      show("actions-screen");
+    }
+
+    function renderActionPicks() {
+      const wrap = $("action-picks");
+      wrap.innerHTML = "";
+      state.pickedAreas.forEach(function (area) {
+        const block = document.createElement("div");
+        block.style.marginBottom = "16px";
+        const label = document.createElement("p");
+        label.className = "label";
+        label.textContent = area;
+        block.appendChild(label);
+        const picked = state.actionPicks[area] || [];
+        (YEAR_END.actionChoices[area] || []).concat([personal()]).forEach(function (choice) {
+          const on = picked.indexOf(choice) !== -1;
+          block.appendChild(pickButton(choice, on, function () {
+            let list = (state.actionPicks[area] || []).slice();
+            if (list.indexOf(choice) === -1) list.push(choice);
+            else list = list.filter(function (value) { return value !== choice; });
+            state.actionPicks[area] = list;
+            save();
+            renderActions();
+          }));
+        });
+        wrap.appendChild(block);
+      });
+    }
+
+    function promiseAnswer(who, index) {
+      const value = ((state.promisePicks[who] || [])[index] || "").trim();
+      return allowedPromise(index, value) ? value : "";
+    }
+
+    function renderPromises() {
+      normalizePicks();
+      const writer = state.writer;
+      $("promise-title").textContent = nameOf(writer) + ", ikaw muna";
+      $("promise-intro").textContent = nameOf(other(writer)) + ", huwag munang tumingin. Pumili nang pribado, tapos sabay nating bubuksan.";
+      const form = $("promise-form");
+      form.innerHTML = "";
+      YEAR_END.promises.forEach(function (stem, index) {
+        const block = document.createElement("div");
+        const label = document.createElement("p");
+        label.className = "label";
+        label.textContent = stem + " ______";
+        block.appendChild(label);
+        const current = promiseAnswer(writer, index);
+        (YEAR_END.promiseChoices[index] || []).concat([personal()]).forEach(function (choice) {
+          block.appendChild(pickButton(choice, current === choice, function () {
+            state.promisePicks[writer][index] = current === choice ? "" : choice;
+            save();
+            renderPromises();
+          }));
+        });
+        form.appendChild(block);
+      });
+      show("promise-screen");
+    }
+
+    function renderReveal() {
+      normalizePicks();
+      const list = $("reveal-list");
+      list.innerHTML = "";
+      ["a", "b"].forEach(function (who) {
+        const heading = document.createElement("h2");
+        heading.style.margin = "18px 0 8px";
+        heading.textContent = nameOf(who);
+        list.appendChild(heading);
+        YEAR_END.promises.forEach(function (stem, index) {
+          const answer = promiseAnswer(who, index);
+          if (!answer) return;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "panel";
+          button.style.width = "100%";
+          button.style.textAlign = "left";
+          button.style.cursor = "pointer";
+          button.dataset.open = "no";
+          button.textContent = stem + " ______";
+          button.addEventListener("click", function () {
+            const open = button.dataset.open === "yes";
+            button.dataset.open = open ? "no" : "yes";
+            button.textContent = open ? stem + " ______" : stem + " " + answer + ".";
+          });
+          list.appendChild(button);
+        });
+      });
+      show("reveal-screen");
+    }
+
+    function letterText() {
+      normalizePicks();
+      const lines = [];
+      lines.push("Para sa 2027");
+      lines.push(nameOf("a") + " at " + nameOf("b"));
+      lines.push("");
+      ["a", "b"].forEach(function (who) {
+        const picked = YEAR_END.promises.map(function (stem, index) {
+          const answer = promiseAnswer(who, index);
+          return answer ? stem + " " + answer + "." : "";
+        }).filter(Boolean);
+        if (!picked.length) return;
+        lines.push(nameOf(who));
+        picked.forEach(function (line) { lines.push(line); });
+        lines.push("");
+      });
+      const standards = YEAR_END.standards.map(function (item, index) {
+        const picked = state.standardPicks[index] || [];
+        return picked.length ? item.name + ": " + picked.join("; ") : "";
+      }).filter(Boolean);
+      if (standards.length) {
+        lines.push("Standards");
+        standards.forEach(function (line) { lines.push(line); });
+        lines.push("");
+      }
+      if (state.pickedAreas && state.pickedAreas.length) {
+        const actions = state.pickedAreas.map(function (area) {
+          const picked = state.actionPicks[area] || [];
+          return picked.length ? area + ": " + picked.join("; ") : "";
+        }).filter(Boolean);
+        if (actions.length) {
+          lines.push("Tatlong aayusin");
+          actions.forEach(function (line) { lines.push(line); });
+          lines.push("");
+        }
+      }
+      lines.push(YEAR_END.goal);
+      lines.push("");
+      lines.push(YEAR_END.levelPrinciple);
+      return lines.join("\n");
+    }
+
+    function renderLetter() {
+      $("letter").textContent = letterText();
+      $("goal").textContent = "";
+      show("keepsake-screen");
+    }
+
+    function renderBrowse() {
+      const list = $("browse-list");
+      list.innerHTML = "";
+      YEAR_END.sections.concat(YEAR_END.levelSections).forEach(function (section) {
+        const block = document.createElement("section");
+        block.className = "browse-block";
+        const title = document.createElement("h2");
+        title.textContent = section.title;
+        const intro = document.createElement("p");
+        intro.className = "intro";
+        intro.textContent = section.intro;
+        const ol = document.createElement("ol");
+        section.questions.forEach(function (question) {
+          const li = document.createElement("li");
+          li.textContent = question;
+          ol.appendChild(li);
+        });
+        block.appendChild(title);
+        block.appendChild(intro);
+        block.appendChild(ol);
+        if (section.deeper.length) {
+          const label = document.createElement("p");
+          label.className = "deeper-label";
+          label.textContent = "Mas malalim na usapan";
+          const deep = document.createElement("ol");
+          section.deeper.forEach(function (question) {
+            const li = document.createElement("li");
+            li.textContent = question;
+            deep.appendChild(li);
+          });
+          block.appendChild(label);
+          block.appendChild(deep);
+        }
+        list.appendChild(block);
+      });
+      const closing = document.createElement("section");
+      closing.className = "browse-block";
+      closing.innerHTML = "<h2>Bago matapos ang gabi</h2>";
+      const ol = document.createElement("ol");
+      YEAR_END.closing.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item.about + ": " + item.q;
+        ol.appendChild(li);
+      });
+      closing.appendChild(ol);
+      list.appendChild(closing);
+      show("browse-screen");
+    }
+
+    function startNight() {
+      state.started = true;
+      save();
+      renderTable();
+    }
+
+    $("start-btn").addEventListener("click", startNight);
+    $("resume-btn").addEventListener("click", startNight);
+    $("open-browse").addEventListener("click", function () {
+      state.browseFrom = "start-screen";
+      renderBrowse();
+    });
+    $("table-browse").addEventListener("click", function () {
+      state.browseFrom = "table-screen";
+      renderBrowse();
+    });
+    $("browse-back").addEventListener("click", function () {
+      if (state.browseFrom === "table-screen") renderTable();
+      else renderStart();
+    });
+    $("table-home").addEventListener("click", renderStart);
+    $("table-switch").addEventListener("click", function () {
+      state.turn = other(state.turn);
+      save();
+      renderTable();
+    });
+    $("play-back").addEventListener("click", function () {
+      state.card = null;
+      state.flipped = false;
+      save();
+      renderTable();
+    });
+    $("play-switch").addEventListener("click", function () {
+      state.turn = other(state.turn);
+      save();
+      renderPlay();
+    });
+    $("hide-timer").addEventListener("click", function () {
+      state.timerHidden = true;
+      save();
+      updateTimer();
+    });
+    $("draw-again").addEventListener("click", function () { draw(false); });
+    $("draw-deeper").addEventListener("click", function () { draw(true); });
+    $("skip-card").addEventListener("click", skipCard);
+    $("finish-deck").addEventListener("click", function () {
+      if (state.card) markUsed(state.deckId, state.card.key);
+      state.done[state.deckId] = true;
+      state.card = null;
+      state.flipped = false;
+      save();
+      renderTable();
+    });
+    $("gate-back").addEventListener("click", renderTable);
+    $("ready-a").addEventListener("click", function () {
+      state.rareReady.a = true;
+      save();
+      if (state.rareReady.b) openDeck(YEAR_END.rare.id);
+      else renderGate();
+    });
+    $("ready-b").addEventListener("click", function () {
+      state.rareReady.b = true;
+      save();
+      if (state.rareReady.a) openDeck(YEAR_END.rare.id);
+      else renderGate();
+    });
+    $("open-closing").addEventListener("click", function () {
+      state.closingSet = "year";
+      state.closingIndex = 0;
+      state.closingFlipped = false;
+      save();
+      renderClosing();
+    });
+    $("open-level-close").addEventListener("click", function () {
+      state.closingSet = "level";
+      state.closingIndex = 0;
+      state.closingFlipped = false;
+      save();
+      renderClosing();
+    });
+    $("open-standards").addEventListener("click", function () {
+      state.standardIndex = 0;
+      state.standardFlipped = false;
+      renderStandards();
+    });
+    $("open-actions").addEventListener("click", renderActions);
+    $("standards-back").addEventListener("click", renderTable);
+    $("standards-switch").addEventListener("click", function () {
+      state.turn = other(state.turn);
+      save();
+      renderStandards();
+    });
+    $("standards-next").addEventListener("click", function () {
+      if (state.standardIndex < YEAR_END.standards.length - 1) {
+        state.standardIndex += 1;
+        state.standardFlipped = false;
+        state.turn = other(state.turn);
+        save();
+        renderStandards();
+        return;
+      }
+      save();
+      renderTable();
+    });
+    $("actions-back").addEventListener("click", renderTable);
+    $("actions-save").addEventListener("click", function () {
+      if (state.pickedAreas.length !== 3) {
+        $("actions-status").textContent = "Pumili muna ng tatlong area.";
+        return;
+      }
+      save();
+      renderTable();
+    });
+    $("closing-back").addEventListener("click", renderTable);
+    $("closing-switch").addEventListener("click", function () {
+      state.turn = other(state.turn);
+      save();
+      renderClosing();
+    });
+    $("closing-next").addEventListener("click", function () {
+      const cards = closingCards();
+      if (state.closingIndex < cards.length - 1) {
+        state.closingIndex += 1;
+        state.closingFlipped = false;
+        state.turn = other(state.turn);
+        save();
+        renderClosing();
+        return;
+      }
+      if (state.closingSet === "level") {
+        save();
+        renderActions();
+        return;
+      }
+      state.writer = "a";
+      save();
+      renderPromises();
+    });
+    $("open-promises").addEventListener("click", function () {
+      normalizePicks();
+      const aDone = state.promisePicks.a.some(Boolean);
+      const bDone = state.promisePicks.b.some(Boolean);
+      if (aDone && bDone) renderReveal();
+      else {
+        state.writer = aDone ? "b" : "a";
+        renderPromises();
+      }
+    });
+    $("promise-back").addEventListener("click", renderTable);
+    $("promise-save").addEventListener("click", function () {
+      save();
+      if (state.writer === "a") {
+        state.writer = "b";
+        save();
+        renderPromises();
+        return;
+      }
+      renderReveal();
+    });
+    $("reveal-back").addEventListener("click", renderTable);
+    $("to-letter").addEventListener("click", renderLetter);
+    $("letter-back").addEventListener("click", renderTable);
+    $("copy-letter").addEventListener("click", function () {
+      const text = letterText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          $("letter-status").textContent = "Nakopya na.";
+        }).catch(function () {
+          $("letter-status").textContent = "Hindi makopya. Puwede mong i-print.";
+        });
+      } else {
+        $("letter-status").textContent = "Hindi available ang copy. Puwede mong i-print.";
+      }
+    });
+    $("print-letter").addEventListener("click", function () { window.print(); });
+    $("reset-night").addEventListener("click", function () {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    load();
+    if (!state.pickedAreas) state.pickedAreas = [];
+    if (!state.closingSet) state.closingSet = "year";
+    normalizePicks();
+    setInterval(function () {
+      if ($("play-screen").classList.contains("active")) updateTimer();
+    }, 1000);
+
+    if (state.started) renderStart();
+    else renderStart();
+  </script>
+</body>
+</html>
