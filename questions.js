@@ -2,7 +2,7 @@ const MUST_ANSWER = {
   id: "must-answer",
   emoji: "🤍",
   name: "Answer all three",
-  tone: "#f7f1e8",
+  tone: "#6e463c",
   note: "These are not random. Answer each one.",
   questions: [
     {
